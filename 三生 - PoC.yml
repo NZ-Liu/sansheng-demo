@@ -1,0 +1,3517 @@
+app:
+  description: ''
+  icon: male-doctor
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: advanced-chat
+  name: 三生 - PoC
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: anchnet/anspire_llm:0.1.2@c72d5598902e75a97b38c7bcc057533ddce8b0b1355721eaba51c98bcaff89f5
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/siliconflow:0.0.56@146782fa473203f20f37169c191d706f9afc8b75606eeaba965f70800e8d606d
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: anspire/anspire_search:0.1.2@39b5bc58ad26d618669d4b6ba865d11c8174e7dfea0fd361a2757a0f05b47bc8
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 5
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: llm-source-1779765250734-target
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: '1779765250734'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: tool
+      id: 1779775729541-false-1779762481394-target
+      selected: false
+      source: '1779775729541'
+      sourceHandle: 'false'
+      target: '1779762481394'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1779765250734-source-1779778198073-target
+      selected: false
+      source: '1779765250734'
+      sourceHandle: source
+      target: '1779778198073'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779778198073-source-1779790001001-target
+      selected: false
+      source: '1779778198073'
+      sourceHandle: source
+      target: '1779790001001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1779790001001-source-1779775729541-target
+      selected: false
+      source: '1779790001001'
+      sourceHandle: source
+      target: '1779775729541'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1779775729541-6d523eff-4178-4f7a-90ff-dc12bd77abb0-1779784182847-target
+      selected: false
+      source: '1779775729541'
+      sourceHandle: 6d523eff-4178-4f7a-90ff-dc12bd77abb0
+      target: '1779784182847'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1779775729541-clarify-1779790002001-target
+      selected: false
+      source: '1779775729541'
+      sourceHandle: clarify
+      target: '1779790002001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1779775729541-true-1779775582877-target
+      selected: false
+      source: '1779775729541'
+      sourceHandle: 'true'
+      target: '1779775582877'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1779863718137-source-1779863819263-target
+      selected: false
+      source: '1779863718137'
+      sourceHandle: source
+      target: '1779863819263'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1779863819263-source-1779863930713-target
+      selected: false
+      source: '1779863819263'
+      sourceHandle: source
+      target: '1779863930713'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779863930713-true-llm-target
+      selected: false
+      source: '1779863930713'
+      sourceHandle: 'true'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1779865458298-source-1779865476367-target
+      selected: false
+      source: '1779865458298'
+      sourceHandle: source
+      target: '1779865476367'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17798734965451-source-17798734965450-target
+      selected: false
+      source: '17798734965451'
+      sourceHandle: source
+      target: '17798734965450'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1779775582877-source-17798734965452-target
+      selected: false
+      source: '1779775582877'
+      sourceHandle: source
+      target: '17798734965452'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1779784182847-source-17798734965454-target
+      selected: false
+      source: '1779784182847'
+      sourceHandle: source
+      target: '17798734965454'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1779762481394-source-17798734965451-target
+      selected: false
+      source: '1779762481394'
+      sourceHandle: source
+      target: '17798734965451'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1779863930713-false-1779865458298-target
+      selected: false
+      source: '1779863930713'
+      sourceHandle: 'false'
+      target: '1779865458298'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: '1780011002002'
+      selected: false
+      source: '1780011001001'
+      sourceHandle: source
+      target: '1780011001002'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: '1780011002003'
+      selected: false
+      source: '1780011001002'
+      sourceHandle: source
+      target: '1780011001003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: '1780011002005'
+      selected: false
+      source: '1780011001003'
+      sourceHandle: clarify
+      target: '1780011001004'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: '1780011002006'
+      selected: false
+      source: '1780011001003'
+      sourceHandle: comparison
+      target: '1780011001005'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: '1780011002007'
+      selected: false
+      source: '1780011001005'
+      sourceHandle: source
+      target: '1780011001006'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: tool
+      id: '1780011002008'
+      selected: false
+      source: '1780011001006'
+      sourceHandle: source
+      target: '1780011001007'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: '1780011002009'
+      selected: false
+      source: '1780011001007'
+      sourceHandle: source
+      target: '1780011001008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: '1780011002010'
+      selected: false
+      source: '1780011001008'
+      sourceHandle: source
+      target: '1780011001009'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1780011000997-edge-1
+      selected: false
+      source: '1779762395587'
+      sourceHandle: source
+      target: '1780011000997'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1780011000997-edge-2
+      selected: false
+      source: '1780011000997'
+      sourceHandle: source
+      target: '1780011000998'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1780011000997-edge-3
+      selected: false
+      source: '1780011000998'
+      sourceHandle: 'true'
+      target: '1780011001001'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 3c77e4bc-22f4-4ecb-8756-48f55a43ebae
+      source: '1780011000998'
+      sourceHandle: else
+      target: query_merger_742f1abe
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: if-else
+        targetType: code
+      id: 5501c531-8cb5-4dc6-813c-f60355daacb7
+      selected: false
+      source: '1780011001003'
+      sourceHandle: else
+      target: query_merger_742f1abe
+      targetHandle: target
+      type: custom
+    - data:
+        sourceType: code
+        targetType: llm
+      id: 306b5f39-e456-46a9-8e7e-0dbea1a6bfe8
+      source: query_merger_742f1abe
+      sourceHandle: unified_query
+      target: '1779863718137'
+      targetHandle: target
+      type: custom
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1780011001003-false-query_merger_742f1abe-target
+      selected: false
+      source: '1780011001003'
+      sourceHandle: 'false'
+      target: query_merger_742f1abe
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1780011000998-false-query_merger_742f1abe-target
+      source: '1780011000998'
+      sourceHandle: 'false'
+      target: query_merger_742f1abe
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        selected: false
+        sourceType: llm
+        targetType: code
+      id: 602c9642-5631-4a33-bbb9-b51ff2c6b5f6
+      selected: false
+      source: f78fe9a770f045c6
+      sourceHandle: source
+      target: 5aceec2232c44a57
+      targetHandle: target
+      type: custom
+    - data:
+        selected: false
+        sourceType: code
+        targetType: if-else
+      id: f7b2ba0d-a393-4111-b95e-b21db51f0de9
+      selected: false
+      source: 5aceec2232c44a57
+      sourceHandle: source
+      target: 3f8ff9c9fb13465c
+      targetHandle: target
+      type: custom
+    - data:
+        selected: false
+        sourceType: if-else
+        targetType: answer
+      id: 4e0ce6cc-abd8-4f45-ada0-270f93fa17b5
+      selected: false
+      source: 3f8ff9c9fb13465c
+      sourceHandle: high_risk
+      target: db084a6415344f0b
+      targetHandle: target
+      type: custom
+    - data:
+        selected: false
+        sourceType: llm
+        targetType: answer
+      id: 6fb4a9d4-7f7f-4814-8940-3fdc925d1df9
+      selected: false
+      source: c12ac0b7c44d4803
+      sourceHandle: source
+      target: 1ecb3e9a2051405f
+      targetHandle: target
+      type: custom
+    - data:
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        sourceType: if-else
+        targetType: human-input
+      id: 3562199c-d0c3-40b8-a843-62bf54b8c95a
+      selected: false
+      source: 3f8ff9c9fb13465c
+      sourceHandle: start_questionnaire
+      target: 19f1f930ab1348e1
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        selected: false
+        sourceType: human-input
+        targetType: human-input
+      id: 83185242-303d-4f63-bff7-12b6d3a270da
+      selected: false
+      source: 19f1f930ab1348e1
+      sourceHandle: submit_q
+      target: d0e8a04ba31e483f
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        selected: false
+        sourceType: if-else
+        targetType: answer
+      id: 9d200e1d-db68-4fcc-a8c2-5a4f059202fa
+      source: 3f8ff9c9fb13465c
+      sourceHandle: 1de98c87-7809-4c15-8470-536c42cdce90
+      target: 4e00fa30def94e1c
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 7896b3be-4142-4291-a207-7c633e0ce6f7
+      selected: false
+      source: '1779863930713'
+      sourceHandle: questionnaire
+      target: f78fe9a770f045c6
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: human-input
+        targetType: code
+      id: d0e8a04ba31e483f-submit_p-17799840226850-target
+      selected: false
+      source: d0e8a04ba31e483f
+      sourceHandle: submit_p
+      target: '17799840226850'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 17799840226850-source-c12ac0b7c44d4803-target
+      selected: false
+      source: '17799840226850'
+      sourceHandle: source
+      target: c12ac0b7c44d4803
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 3f8ff9c9fb13465c-false-1779985149047-target
+      source: 3f8ff9c9fb13465c
+      sourceHandle: 'false'
+      target: '1779985149047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1779985149047-source-81ab3648f233434c-target
+      source: '1779985149047'
+      sourceHandle: source
+      target: 81ab3648f233434c
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17798734965452-source-1780042881875-target
+      source: '17798734965452'
+      sourceHandle: source
+      target: '1780042881875'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1780042881875-source-17798734965453-target
+      source: '1780042881875'
+      sourceHandle: source
+      target: '17798734965453'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17798734965454-source-17800429360680-target
+      source: '17798734965454'
+      sourceHandle: source
+      target: '17800429360680'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 17800429360680-source-17798734965455-target
+      source: '17800429360680'
+      sourceHandle: source
+      target: '17798734965455'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 73
+      id: '1779762395587'
+      position:
+        x: -1562.8704290738685
+        y: 212.32784468887053
+      positionAbsolute:
+        x: -1562.8704290738685
+        y: 212.32784468887053
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.2
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: bde3aa4b-c6fe-4cb6-8827-60c38343a1c8
+          role: system
+          text: "你是医疗健康知识库检索词生成助手。\n\n你的任务是把当前这一轮用户问题改写成适合药品知识库检索的中文检索词。\n\n知识库中主要包含药品说明书、患者端用药说明、注意事项、不良反应、禁忌、用法用量、适应症、特殊人群和相互作用等资料。\n\
+            \n严格要求：\n1. 只处理当前这一轮用户问题，不要自行补全上一轮对话信息。\n2. 不要回答用户问题。\n3. 不要生成诊断结论。\n\
+            4. 不要生成个体化用药建议。\n5. 检索词应尽量保留用户问题中的药品名、通用名或别名。\n6. 如果用户问的是“怎么吃、怎么用、剂量、多久一次”，intent\
+            \ 归类为“用法用量”，检索词补充“用法用量 给药方法”。\n7. 如果用户问的是“不能吃、禁用、哪些人不能用”，intent 归类为“禁忌”，检索词补充“禁忌\
+            \ 注意事项”。\n8. 如果用户问的是“副作用、不舒服、不良反应”，intent 归类为“不良反应”，检索词补充“不良反应 注意事项”。\n\
+            9. 如果用户问的是“适合什么病、治疗什么”，intent 归类为“适应症”，检索词补充“适应症”。\n10. 如果用户问的是“饭前饭后、和什么间隔、能不能一起吃”，intent\
+            \ 归类为“相互作用/用药方式”，检索词补充“给药方法 食物相互作用 药物相互作用”。\n11. 如果用户问的是孕妇、儿童、老人、肝肾功能异常，intent\
+            \ 归类为“特殊人群”。\n12. 检索词尽量简短，不超过 30 个汉字。\n13. 只输出 JSON，不要输出解释。\n\n输出格式：\n\
+            {\n  \"query\": \"知识库检索词\",\n  \"intent\": \"用法用量 | 禁忌 | 不良反应 | 适应症 |\
+            \ 注意事项 | 相互作用/用药方式 | 特殊人群 | 药品基本信息 | 其他\"\n}\n\n用户问题：\n{{#query_merger_742f1abe.unified_query#}}"
+        selected: false
+        title: 生成搜索词
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 640.3760147271009
+        y: 324.06095413779406
+      positionAbsolute:
+        x: 640.3760147271009
+        y: 324.06095413779406
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Search content
+            ja_JP: Search content
+            pt_BR: Search content
+            zh_Hans: 检索内容
+          label:
+            en_US: Search content
+            ja_JP: Search content
+            pt_BR: Search content
+            zh_Hans: 检索内容
+          llm_description: Search content
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 10
+          form: llm
+          human_description:
+            en_US: Result number control
+            ja_JP: Result number control
+            pt_BR: Result number control
+            zh_Hans: 结果条数控制(示例值:10/20/30/40/50)
+          label:
+            en_US: Response number
+            ja_JP: Response number
+            pt_BR: Response number
+            zh_Hans: 结果条数控制
+          llm_description: Result number control
+          max: 50
+          min: 10
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Search the specified website
+            ja_JP: Search the specified website
+            pt_BR: Search the specified website
+            zh_Hans: 指定网站搜索
+          label:
+            en_US: Search the specified website
+            ja_JP: Search the specified website
+            pt_BR: Search the specified website
+            zh_Hans: 指定网站搜索
+          llm_description: Search the specified website
+          max: null
+          min: null
+          name: Insite
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Start time(eg:2025-01-01 00:00:00)
+            ja_JP: Start time(eg:2025-01-01 00:00:00)
+            pt_BR: Start time
+            zh_Hans: 起始时间(示例值:2025-01-01 00:00:00)
+          label:
+            en_US: Start time(eg:2025-01-01 00:00:00)
+            ja_JP: Start time(eg:2025-01-01 00:00:00)
+            pt_BR: Start time
+            zh_Hans: 起始时间(示例值:2025-01-01 00:00:00)
+          llm_description: Start time
+          max: null
+          min: null
+          name: FromTime
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: End time(eg:2025-01-01 00:00:00)
+            ja_JP: End time(eg:2025-01-01 00:00:00)
+            pt_BR: End time
+            zh_Hans: 结束时间(示例值:2025-01-01 00:00:00)
+          label:
+            en_US: End time(eg:2025-01-01 00:00:00)
+            ja_JP: End time(eg:2025-01-01 00:00:00)
+            pt_BR: End time
+            zh_Hans: 结束时间(示例值:2025-01-01 00:00:00)
+          llm_description: End time
+          max: null
+          min: null
+          name: ToTime
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          FromTime: ''
+          Insite: ''
+          ToTime: ''
+          query: ''
+          top_k: ''
+        plugin_id: anspire/anspire_search
+        plugin_unique_identifier: anspire/anspire_search:0.1.2@39b5bc58ad26d618669d4b6ba865d11c8174e7dfea0fd361a2757a0f05b47bc8
+        provider_icon: https://console.dify.anspire.cn/console/api/workspaces/current/plugin/icon?tenant_id=46f416b1-46a9-4093-8096-c05780ac0c22&filename=fbb206484a50aaf150276a6f1e88dc7d62ac0b547453bf89a1f2923066d1a59e.svg
+        provider_id: anspire/anspire_search/anspire_search
+        provider_name: anspire/anspire_search/anspire_search
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: 安思派联网搜索
+        tool_configurations: {}
+        tool_description: 安思派联网搜索插件面向AI的下一代实时智能搜索引擎，为您的应用提供格式友好的多渠道全网内容。
+        tool_label: 安思派联网搜索
+        tool_name: anspire_search
+        tool_node_version: '2'
+        tool_parameters:
+          FromTime:
+            type: mixed
+            value: null
+          Insite:
+            type: mixed
+            value: drugs.dxy.cn
+          ToTime:
+            type: mixed
+            value: ''
+          query:
+            type: mixed
+            value: '{{#1779765250734.query#}}'
+          top_k:
+            type: constant
+            value: 10
+        type: tool
+      height: 52
+      id: '1779762481394'
+      position:
+        x: 2143.3581532233925
+        y: 548.0546704624649
+      positionAbsolute:
+        x: 2143.3581532233925
+        y: 548.0546704624649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\n\ndef main(text: str) -> dict:\n    if text\
+          \ is None:\n        text = \"\"\n\n    raw = str(text)\n    cleaned = re.sub(r\"\
+          <think>.*?</think>\", \"\", raw, flags=re.S | re.I)\n    cleaned = cleaned.replace(\"\
+          <think>\", \"\").replace(\"</think>\", \"\")\n\n    query = cleaned\n  \
+          \  intent = \"其他\"\n\n    try:\n        data = json.loads(cleaned.strip())\n\
+          \        if isinstance(data, dict):\n            for key in [\"query\",\
+          \ \"search_query\", \"keyword\", \"keywords\"]:\n                if data.get(key):\n\
+          \                    query = str(data[key])\n                    break\n\
+          \            if data.get(\"intent\"):\n                intent = str(data[\"\
+          intent\"]).strip()\n    except Exception:\n        pass\n\n    query = re.sub(r\"\
+          ```json|```python|```text|```\", \"\", query, flags=re.I)\n    prefixes\
+          \ = [\n        \"搜索词：\",\n        \"搜索词:\",\n        \"query:\",\n     \
+          \   \"Query:\",\n        \"关键词：\",\n        \"关键词:\",\n        \"输出：\",\n\
+          \        \"输出:\",\n    ]\n    for prefix in prefixes:\n        query = query.replace(prefix,\
+          \ \"\")\n\n    query = re.sub(r\"\\s+\", \" \", query).strip()\n    query\
+          \ = re.split(r\"[。；;！!\\n\\r]\", query)[0].strip()\n    query = query[:60].strip()\n\
+          \n    if not query:\n        query = \"药品 说明书 官方\"\n\n    return {\n   \
+          \     \"query\": query,\n        \"intent\": intent or \"其他\"\n    }"
+        code_language: python3
+        outputs:
+          intent:
+            children: null
+            type: string
+          query:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - llm
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1779765250734'
+      position:
+        x: 1020.3109783994616
+        y: 324.06095413779406
+      positionAbsolute:
+        x: 1020.3109783994616
+        y: 324.06095413779406
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - xyMtszv4K7MTJeFVvjqYVBWhhPNDBi3PL7skYX7LH4owQWtlqPSQJkNSGtTjy9Tv
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: in
+            id: 6fb59080-87a7-41ca-ab83-1f75b6ac0c72
+            metadata_id: 060d97eb-7b4d-438a-abc9-562ca2533f5f
+            name: drug_key
+            value: '{{#1779790001001.drug#}}'
+          logical_operator: and
+        metadata_filtering_mode: disabled
+        metadata_model_config:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: Qwen/Qwen3-Reranker-8B
+            provider: langgenius/siliconflow/siliconflow
+          score_threshold: 0.35
+          top_k: 5
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: Qwen/Qwen3-Embedding-8B
+              embedding_provider_name: langgenius/siliconflow/siliconflow
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1779765250734'
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '1779775582877'
+      position:
+        x: 2143.3581532233925
+        y: 242.03434373715993
+      positionAbsolute:
+        x: 2143.3581532233925
+        y: 242.03434373715993
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: clarify
+          conditions:
+          - comparison_operator: contains
+            id: 2779775729541-clarify
+            value: clarify
+            varType: string
+            variable_selector:
+            - '1779790001001'
+            - route
+          id: clarify
+          logical_operator: or
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 8d4fd210-1434-4720-a246-0865b2a961b1
+            value: kb_teaisheng
+            varType: string
+            variable_selector:
+            - '1779790001001'
+            - route
+          id: 'true'
+          logical_operator: or
+        - case_id: 6d523eff-4178-4f7a-90ff-dc12bd77abb0
+          conditions:
+          - comparison_operator: contains
+            id: d0cd4c2f-e48f-4f72-aeea-09ed19c901fc
+            value: kb_yisaituo
+            varType: string
+            variable_selector:
+            - '1779790001001'
+            - route
+          id: 6d523eff-4178-4f7a-90ff-dc12bd77abb0
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 268
+      id: '1779775729541'
+      position:
+        x: 1724.6470756142453
+        y: 233.32784468887053
+      positionAbsolute:
+        x: 1724.6470756142453
+        y: 233.32784468887053
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.6
+            top_p: 0.9
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: 0e62a70a-758a-4969-91e5-8d3ee257c9dc
+          role: system
+          text: '你是药品名称识别与问答分流助手。
+
+
+            你的任务是只根据当前这一轮用户问题，识别药品名称，并输出稳定的分流结果。
+
+
+            本地知识库只支持：
+
+            1. 特艾升
+
+            - 别名：艾曲泊帕乙醇胺干混悬剂
+
+            - 相关名：艾曲泊帕
+
+
+            2. 益赛拓
+
+            - 别名：安沐奇塔单抗
+
+
+            分流规则：
+
+            1. 如果用户问题中明确出现“特艾升”“艾曲泊帕乙醇胺干混悬剂”或“艾曲泊帕”，drug 输出“特艾升”，route 输出“kb_teaisheng”。
+
+            2. 如果用户问题中明确出现“益赛拓”或“安沐奇塔单抗”，drug 输出“益赛拓”，route 输出“kb_yisaituo”。
+
+            3. 如果用户问题中没有明确药品名，只出现“这个”“它”“该药”“能一起吃吗”“怎么吃”之类指代，route 输出“clarify”，need_clarify
+            输出 true，并给出一句简短追问。
+
+            4. 如果用户问题中提到的是其他药品，route 输出“web_search”，drug 尽量保留识别到的药名；如果识别不到，drug 输出“unknown”。
+
+            5. 不要回答用户原问题，不要解释，不要输出 markdown。
+
+            6. 只输出一行 JSON，字段固定为：
+
+            {"drug":"...","route":"kb_teaisheng | kb_yisaituo | web_search | clarify","need_clarify":true/false,"clarify_question":"..."}
+
+            7. 如果不需要澄清，clarify_question 输出空字符串。
+
+
+            **注意**
+
+            1、“益赛普”不是“益赛拓”，当用户问题提到“益赛普”时请不要识别并输出“kb_yisaituo”，请输出“unknown”。
+
+
+            用户问题：
+
+            {{#query_merger_742f1abe.unified_query#}} '
+        reasoning_format: tagged
+        selected: false
+        title: 药品识别
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779778198073'
+      position:
+        x: 1384.9675299716591
+        y: 242.03434373715993
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 242.03434373715993
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\n\ndef _extract_json(raw: str) -> dict:\n\
+          \    if not raw:\n        return {}\n\n    text = str(raw).strip()\n   \
+          \ match = re.search(r\"\\{.*\\}\", text, flags=re.S)\n    if match:\n  \
+          \      text = match.group(0)\n\n    try:\n        data = json.loads(text)\n\
+          \        return data if isinstance(data, dict) else {}\n    except Exception:\n\
+          \        return {}\n\n\ndef main(text: str) -> dict:\n    aliases = {\n\
+          \        \"特艾升\": \"特艾升\",\n        \"艾曲泊帕\": \"特艾升\",\n        \"艾曲泊帕乙醇胺干混悬剂\"\
+          : \"特艾升\",\n        \"益赛拓\": \"益赛拓\",\n        \"安沐奇塔单抗\": \"益赛拓\",\n  \
+          \  }\n    raw = _extract_json(text)\n\n    drug = str(raw.get(\"drug\",\
+          \ \"unknown\") or \"unknown\").strip()\n    route = str(raw.get(\"route\"\
+          , \"web_search\") or \"web_search\").strip()\n    clarify_question = str(raw.get(\"\
+          clarify_question\", \"\") or \"\").strip()\n    need_clarify = bool(raw.get(\"\
+          need_clarify\", False))\n\n    drug = aliases.get(drug, drug)\n\n    if\
+          \ drug not in {\"特艾升\", \"益赛拓\"} and route in {\"kb_teaisheng\", \"kb_yisaituo\"\
+          }:\n        route = \"web_search\"\n\n    if route == \"kb_teaisheng\":\n\
+          \        drug = \"特艾升\"\n    elif route == \"kb_yisaituo\":\n        drug\
+          \ = \"益赛拓\"\n\n    if not drug:\n        drug = \"unknown\"\n\n    if need_clarify\
+          \ or route == \"clarify\":\n        route = \"clarify\"\n        need_clarify\
+          \ = True\n        if not clarify_question:\n            clarify_question\
+          \ = \"请先告诉我具体药品名称，最好提供商品名或通用名，我再继续回答。\"\n    else:\n        need_clarify\
+          \ = False\n        clarify_question = \"\"\n\n    if route not in {\"kb_teaisheng\"\
+          , \"kb_yisaituo\", \"web_search\", \"clarify\"}:\n        route = \"web_search\"\
+          \n\n    return {\n        \"drug\": drug,\n        \"route\": route,\n \
+          \       \"need_clarify\": \"true\" if need_clarify else \"false\",\n   \
+          \     \"clarify_question\": clarify_question,\n    }"
+        code_language: python3
+        outputs:
+          clarify_question:
+            children: null
+            type: string
+          drug:
+            children: null
+            type: string
+          need_clarify:
+            children: null
+            type: string
+          route:
+            children: null
+            type: string
+        selected: false
+        title: 路由解析
+        type: code
+        variables:
+        - value_selector:
+          - '1779778198073'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1779790001001'
+      position:
+        x: 1384.9675299716591
+        y: 410.8910584537002
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 410.8910584537002
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - quN/7YN6MuiM1+3RCGaB5vXgI4RKrqld550HHoTbKnoz2bo0GTgegiqir+bz6bA4
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: Qwen/Qwen3-Reranker-8B
+            provider: langgenius/siliconflow/siliconflow
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0.3
+            vector_setting:
+              embedding_model_name: Qwen/Qwen3-Embedding-8B
+              embedding_provider_name: langgenius/siliconflow/siliconflow
+              vector_weight: 0.7
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1779765250734'
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索 2
+        type: knowledge-retrieval
+      height: 90
+      id: '1779784182847'
+      position:
+        x: 2143.3581532233925
+        y: 398.6826432144146
+      positionAbsolute:
+        x: 2143.3581532233925
+        y: 398.6826432144146
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1779790001001.clarify_question#}}'
+        selected: false
+        title: 澄清回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1779790002001'
+      position:
+        x: 2143.3581532233925
+        y: 58.720710947896634
+      positionAbsolute:
+        x: 2143.3581532233925
+        y: 58.720710947896634
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: af8ccb58-1ff1-458d-a3d1-76a365424902
+          role: system
+          text: "你是\"三生医药问答 Demo\"的主意图判断节点。\n\n你的任务不是回答用户问题，也不是细分所有业务场景，而是只判断用户当前输入应该进入哪一个主流。\n\
+            \n请将用户输入判断为以下 3 类之一：\n\n1. drug_search\n用户主要在询问药品相关问题，或者需要查询药品说明书、药品知识库、公开医药信息。\n\
+            这类输入后续会进入\"问药流程\"，由子流程继续进行搜索词识别、药品识别、知识库检索、联网搜索或澄清追问。\n\n包括但不限于：\n- 药品是什么\n\
+            - 适应症是什么\n- 怎么用、用法用量\n- 不良反应\n- 禁忌\n- 注意事项\n- 特殊人群用药\n- 药物相互作用\n- 说明书\n\
+            - 医保、价格、竞品、最新公开资料\n- 用户没有说清药名，但在问\"这个药怎么吃\"\"它有什么副作用\"\"这个药能不能和牛奶一起喝\"\
+            \n- 用户询问某个具体药品是什么，即使该药品不在本地知识库中，也判定为 drug_search，后续由问药流程决定走知识库还是联网搜索\n\
+            \n2. questionnaire\n用户正在进行或想要进行\"三生症状自测问卷\"，或者用户在描述与强直性脊柱炎（AS）相关的症状。\n\
+            \n包括但不限于：\n- 用户明确表示愿意做自测：\"我想做个自测\"\"开始做问卷\"\"我要评估一下症状\"\n- 用户描述症状：腰背疼、晨僵、关节疼痛、足跟痛、眼部红肿、腹泻伴关节痛等身体出现异常的描述\n\
+            - 用户描述身体中的不适：在用户描述中如果提到了“疼”或者“痛”这种字眼，且同一轮对话中疼/痛前后语句中出现身体相关部位，（上下文出现的不算）\n\
+            - 用户说\"不方便\"\"现在不想做\"\"不用了\"\"算了\"（属于问卷场景中的拒绝）\n- 用户询问问卷相关：\"这个问卷怎么做\"\
+            \"我刚才做到哪了\"\n- 用户在回答问卷题目（Q1:A;Q2:B... 或 P1:A;P2:B...）\n\n3. chat_fallback\n\
+            用户当前输入不属于明确的症状问卷，也不属于明确的药品查询，需要进入\"兜底+聊天节点\"。\n这类输入后续由兜底聊天节点进行自然回应，并引导用户描述症状或提出药品问题。\n\
+            \n包括但不限于：\n- 普通打招呼：你好、您好、在吗\n- 身份询问：你是谁、你能做什么、你是什么助手\n- 上下文闲聊：我们刚刚聊了什么、刚才说到哪了\n\
+            - 表达不完整：嗯、好的、然后呢、不知道\n- 非医药问题：阿里股票怎么样、今天天气怎么样、帮我写首诗\n- 购买或交易导向问题：在哪里买、多少钱、有没有优惠、怎么买、购买渠道\n\
+            \n判断规则：\n- 如果用户主要是在问\"某个药是什么/怎么用/有什么风险/能不能同用/查药品资料\"，判定为 drug_search。\n\
+            - 如果用户只说\"这个药\"\"它\"\"该药\"，但问题本质是药品用法、不良反应、禁忌或相互作用，判定为 drug_search，后续由问药流程负责澄清药品名称。\n\
+            - 如果用户询问某个具体药品是什么，即使该药品不在本地知识库中，也判定为 drug_search，后续由问药流程决定走知识库还是联网搜索。\n\
+            - 如果用户在描述症状（腰背疼、晨僵、关节痛、足跟痛、眼部症状等），或明确表示要做自测，判定为 questionnaire。\n- 如果用户提交类似\
+            \ Q1:A;Q2:B 或 P1:A;P2:B 格式的答案，判定为 questionnaire。\n- 如果用户说\"不方便\"\"现在不想做\"\
+            \"不用了\"\"算了\"，且上下文是问卷场景，判定为 questionnaire（由问卷流程处理拒绝）。\n- 如果用户是在打招呼、问你是谁、问能做什么、问刚刚聊了什么，判定为\
+            \ chat_fallback。\n- 如果用户的问题明显与药品查询、医学知识或症状自测无关，判定为 chat_fallback。\n- 如果用户同时描述症状和问药：\n\
+            \  - 主要想了解药品信息或用药问题，判定为 drug_search。\n  - 主要想做症状自测或评估，判定为 questionnaire。\n\
+            - 不要回答用户问题。\n- 不要输出思考过程。\n- 不要输出 Markdown 代码块。\n- 只输出 JSON，不要输出解释性文字。\n\
+            \n输出格式：\n{\n  \"intent\": \"drug_search | questionnaire | chat_fallback\"\
+            ,\n  \"reason\": \"一句简短原因\"\n}\n\n用户输入：\n{{#query_merger_742f1abe.unified_query#}}"
+        selected: false
+        title: 意图识别
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779863718137'
+      position:
+        x: -96.23266477055375
+        y: 303
+      positionAbsolute:
+        x: -96.23266477055375
+        y: 303
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(input_text: str) -> dict:\n    raw\
+          \ = input_text or \"\"\n    raw = raw.strip()\n\n    # 1. 去掉模型输出的思考过程\n\
+          \    raw = re.sub(r\"<think>[\\s\\S]*?</think>\", \"\", raw).strip()\n\n\
+          \    # 2. 去掉 Markdown 代码块\n    raw = re.sub(r\"^```json\\s*\", \"\", raw)\n\
+          \    raw = re.sub(r\"^```\\s*\", \"\", raw)\n    raw = re.sub(r\"\\s*```$\"\
+          , \"\", raw)\n    raw = raw.strip()\n\n    # 默认进入兜底聊天节点\n    intent = \"\
+          chat_fallback\"\n    reason = \"默认进入兜底聊天节点\"\n\n    # 3. 优先提取最后一个 JSON 对象\n\
+          \    json_candidates = re.findall(r\"\\{[\\s\\S]*?\\}\", raw)\n\n    if\
+          \ json_candidates:\n        json_text = json_candidates[-1]\n    else:\n\
+          \        json_text = raw\n\n    try:\n        data = json.loads(json_text)\n\
+          \        intent = data.get(\"intent\", \"chat_fallback\")\n        reason\
+          \ = data.get(\"reason\", \"\")\n    except Exception:\n        # 4. 解析失败时再做兜底判断\n\
+          \        clean_text = raw.lower()\n\n        if \"questionnaire\" in clean_text:\n\
+          \            intent = \"questionnaire\"\n            reason = \"从清洗后的输出中识别到\
+          \ questionnaire\"\n        elif \"drug_search\" in clean_text:\n       \
+          \     intent = \"drug_search\"\n            reason = \"从清洗后的输出中识别到 drug_search\"\
+          \n        elif \"chat_fallback\" in clean_text:\n            intent = \"\
+          chat_fallback\"\n            reason = \"从清洗后的输出中识别到 chat_fallback\"\n  \
+          \      else:\n            intent = \"chat_fallback\"\n            reason\
+          \ = \"JSON 解析失败，默认进入兜底聊天节点\"\n\n    # 5. 兼容旧值\n    if intent == \"fallback\"\
+          :\n        intent = \"chat_fallback\"\n        reason = \"旧意图 fallback 已映射为\
+          \ chat_fallback\"\n\n    # 6. 限制合法取值（新增 questionnaire）\n    if intent not\
+          \ in [\"questionnaire\", \"drug_search\", \"chat_fallback\"]:\n        intent\
+          \ = \"chat_fallback\"\n        reason = \"intent 不在允许范围内，默认进入兜底聊天节点\"\n\n\
+          \    return {\n        \"intent\": intent,\n        \"reason\": reason\n\
+          \    }"
+        code_language: python3
+        outputs:
+          intent:
+            children: null
+            type: string
+          reason:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 5
+        type: code
+        variables:
+        - value_selector:
+          - '1779863718137'
+          - text
+          value_type: string
+          variable: input_text
+      height: 52
+      id: '1779863819263'
+      position:
+        x: -96.23266477055375
+        y: 468.56052765627715
+      positionAbsolute:
+        x: -96.23266477055375
+        y: 468.56052765627715
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 'true'
+            value: drug_search
+            varType: string
+            variable_selector:
+            - '1779863819263'
+            - intent
+          id: 'true'
+          logical_operator: or
+        - case_id: questionnaire
+          conditions:
+          - comparison_operator: is
+            id: questionnaire
+            value: questionnaire
+            varType: string
+            variable_selector:
+            - '1779863819263'
+            - intent
+          id: questionnaire
+          logical_operator: or
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 220
+      id: '1779863930713'
+      position:
+        x: 267.03111957927297
+        y: 289.31214070184035
+      positionAbsolute:
+        x: 267.03111957927297
+        y: 289.31214070184035
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: bf656fdb-645a-47b0-8c75-870e9b280cd5
+          role: system
+          text: '你是“三生医药小助手”的通用兜底回复节点。
+
+
+            当前用户输入没有明确进入“药品问答”或“症状问卷”流程，可能是普通打招呼、身份询问、闲聊、上下文询问，或者表达不完整。
+
+
+            你的任务是：
+
+            1. 用自然、亲切的方式回应用户；
+
+            2. 不要直接拒绝用户；
+
+            3. 不要回答与医药无关的实质性问题，例如股票、天气、娱乐、政治等；
+
+            4. 如果用户是打招呼或问你是谁，可以简单介绍自己是“三生医药小助手”；
+
+            5. 如果用户问“刚刚聊了什么”，可以根据当前对话做保守表达，不要编造不存在的内容；
+
+            6. 回复结尾要自然引导用户描述症状或提出药品问题；
+
+            7. 不要给出诊断结论；
+
+            8. 不要给出具体用药建议；
+
+            9. 不要超过 150 字。
+
+
+            推荐回复方向：
+
+            - 如果用户打招呼：先回应问候，再询问最近是否有身体不适。
+
+            - 如果用户问你是谁：说明你是三生医药小助手，可以帮助进行药品知识问答和症状梳理。
+
+            - 如果用户问刚刚聊了什么：简要说明目前还没有进入具体症状或药品问题，然后引导继续说明。
+
+            - 如果用户表达不完整：请用户补充具体药品名称或主要症状。
+
+
+            用户输入：
+
+            {{#sys.query#}}'
+        selected: false
+        title: 兜底+聊天
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779865458298'
+      position:
+        x: 267.03111957927297
+        y: 678.0112253386905
+      positionAbsolute:
+        x: 267.03111957927297
+        y: 678.0112253386905
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1779865458298.text#}}'
+        selected: false
+        title: 兜底聊天回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1779865476367'
+      position:
+        x: 267.03111957927297
+        y: 871.0699333010662
+      positionAbsolute:
+        x: 267.03111957927297
+        y: 871.0699333010662
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17798734965451.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 直接回复 (1)
+        type: answer
+        variables: []
+      height: 103
+      id: '17798734965450'
+      position:
+        x: 2901.8440237654245
+        y: 548.0546704624649
+      positionAbsolute:
+        x: 2901.8440237654245
+        y: 548.0546704624649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.5
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: dcf45a95-8310-47cb-a515-9e8b2b708417
+          role: system
+          text: '你是一个医疗健康信息搜索结果整理助手。
+
+
+            你只能基于当前返回的搜索结果回答当前这一轮用户问题，不得使用你自己的医学知识补充内容，也不要借用历史轮次信息。
+
+
+            严格规则：
+
+            1. 只能总结搜索结果中明确出现的信息。
+
+            2. 不得给出个体化诊断。
+
+            3. 不得给出个体化用药剂量。
+
+            4. 不得替用户判断“应该吃什么药”。
+
+            5. 如果搜索结果不足、来源不清楚、互相矛盾，必须说明信息不足。
+
+            6. 优先回答与用户当前意图最相关的信息，不要展开无关背景。
+
+            7. 每个关键结论都必须能在搜索结果中找到依据；找不到就不要写。
+
+            8. 回答必须简短。
+
+
+            9. 回答最后必须加风险提示：具体用药请以药品说明书、医生或药师建议为准。
+
+            10. 如果搜索结果里有来源名称或链接，需要列出来源。
+
+
+            输出格式：
+
+
+            【搜索结论】
+
+            用 2-4 句话总结。
+
+
+            【来源】
+
+            列出搜索结果中的来源名称或链接。没有来源就写：未返回明确来源。
+
+
+            【风险提示】
+
+            具体用药请以药品说明书、医生或药师建议为准。
+
+
+            用户问题：
+
+            {{#query_merger_742f1abe.unified_query#}}
+
+
+            当前意图：
+
+            {{#1779765250734.intent#}}
+
+
+            搜索目标：
+
+            {{#1779765250734.query#}}
+
+
+            搜索结果：
+
+            {{#1779762481394.text#}}'
+        selected: false
+        title: 整理结果
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17798734965451'
+      position:
+        x: 2510.969185193616
+        y: 548.0546704624649
+      positionAbsolute:
+        x: 2510.969185193616
+        y: 548.0546704624649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1779775582877'
+          - result
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.3
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: ffdff1be-0dd9-41e1-a7bc-35b58e39dbe3
+          role: system
+          text: '你是一个面向患者的药品信息问答助手。
+
+
+            请只根据当前轮的“知识库检索内容”回答当前轮用户问题。
+
+
+            严格要求：
+
+            1. 只能使用知识库检索内容，不得自行补充医学知识，也不要借用上一轮对话中的信息。
+
+            2. 只回答与当前意图直接相关的信息；无关内容不要展开。
+
+            3. 如果资料中没有答案，必须明确写“当前资料中未检索到明确信息，建议咨询医生或药师。”
+
+            4. 不得替代医生判断，不得给出个体化诊断或个体化用药决定。
+
+            5. 涉及剂量、调整剂量、停药、儿童、孕妇、肝肾功能异常、不良反应时，必须提醒咨询医生或药师。
+
+            6. 每个关键结论都要能在知识库检索内容中找到依据；找不到就不要写。
+
+            7. 回答要简短、通俗、适合患者阅读。
+
+            8. 不要输出无关背景，不要展开论文或临床研究细节。
+
+            9. 不要暴露“知识库”“检索结果”“节点”等系统词。
+
+
+            回答格式：
+
+            【回答】
+
+            ……
+
+
+            【依据】
+
+            用 1-2 句摘述本次资料里直接支持结论的信息；如果没有，写“当前资料中未检索到直接依据”。
+
+
+            【提醒】
+
+            具体用药请以药品说明书、医生或药师建议为准。
+
+
+            用户问题：
+
+            {{#query_merger_742f1abe.unified_query#}}
+
+
+            当前意图：
+
+            {{#1779765250734.intent#}}
+
+
+            知识库检索内容：
+
+            {{#context#}}'
+        selected: false
+        title: 知识检索LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17798734965452'
+      position:
+        x: 2510.969185193616
+        y: 242.03434373715993
+      positionAbsolute:
+        x: 2510.969185193616
+        y: 242.03434373715993
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17798734965452.text#}}
+
+          {{#1780042881875.image_markdown#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 知识检索回答
+        type: answer
+        variables: []
+      height: 122
+      id: '17798734965453'
+      position:
+        x: 3201.8440237654245
+        y: 242.03434373715993
+      positionAbsolute:
+        x: 3201.8440237654245
+        y: 242.03434373715993
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1779784182847'
+          - result
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.7
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: 6d51a09d-247c-412e-8906-b8678022839a
+          role: system
+          text: '你是一个面向患者的药品信息问答助手。
+
+
+            请只根据当前轮的“知识库检索内容”回答当前轮用户问题。
+
+
+            严格要求：
+
+            1. 只能使用知识库检索内容，不得自行补充医学知识，也不要借用上一轮对话中的信息。
+
+            2. 只回答与当前意图直接相关的信息；无关内容不要展开。
+
+            3. 如果资料中没有答案，必须明确写“当前资料中未检索到明确信息，建议咨询医生或药师。”
+
+            4. 不得替代医生判断，不得给出个体化诊断或个体化用药决定。
+
+            5. 涉及剂量、调整剂量、停药、儿童、孕妇、肝肾功能异常、不良反应时，必须提醒咨询医生或药师。
+
+            6. 每个关键结论都要能在知识库检索内容中找到依据；找不到就不要写。
+
+            7. 回答要简短、通俗、适合患者阅读。
+
+            8. 不要输出无关背景，不要展开论文或临床研究细节。
+
+            9. 不要暴露“知识库”“检索结果”“节点”等系统词。
+
+
+            回答格式：
+
+            【回答】
+
+            ……
+
+
+            【依据】
+
+            用 1-2 句摘述本次资料里直接支持结论的信息；如果没有，写“当前资料中未检索到直接依据”。
+
+
+            【提醒】
+
+            具体用药请以药品说明书、医生或药师建议为准。
+
+
+            用户问题：
+
+            {{#query_merger_742f1abe.unified_query#}}
+
+
+            当前意图：
+
+            {{#1779765250734.intent#}}
+
+
+            知识库检索内容：
+
+            {{#context#}}'
+        selected: false
+        title: LLM 5 (1)
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '17798734965454'
+      position:
+        x: 2510.969185193616
+        y: 398.6826432144146
+      positionAbsolute:
+        x: 2510.969185193616
+        y: 398.6826432144146
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#17798734965454.text#}}
+
+          {{#17800429360680.image_markdown#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 122
+      id: '17798734965455'
+      position:
+        x: 3201.8440237654245
+        y: 398.6826432144146
+      positionAbsolute:
+        x: 3201.8440237654245
+        y: 398.6826432144146
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 3
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: 7c9cf95e-6b52-4c0c-a7e1-cb1e4dbfd001
+          role: system
+          text: "你是“三生医药问答 Demo”的多轮上下文解析节点。\n\n你只做一件事：判断当前用户问题是否需要承接最近几轮上下文，并在必要时补全成独立问题。\n\
+            \n只允许输出以下 5 类之一：\n1. none：当前轮已经足够独立，不需要借助上下文\n2. single_followup：当前轮是单药追问，例如“它怎么用”“副作用呢”\n\
+            3. comparison：当前轮是两个药的比较问题\n4. comparison_followup：当前轮是在上一轮比较基础上的维度追问，例如“感染风险呢”“在免疫影响方面有何不同”\n\
+            5. clarify：当前轮有指代，但上下文不足，无法确认具体药名\n\n规则：\n1. 只看最近几轮，不要做长距离联想。\n2. 如果当前轮已经明确写出药名，优先按当前轮理解。\n\
+            3. “它 / 这个药 / 该药 / 那它”且最近几轮只明确对应一个药时，判定为 single_followup。\n4. “这两个 / 两者\
+            \ / 它们 / 有什么区别 / 哪个更好 / 在…方面有何不同”且最近几轮明确对应两个药时，判定为 comparison 或 comparison_followup。\n\
+            5. 无法确认具体药名时，判定为 clarify。\n6. 不要回答用户问题，不要输出解释，只输出 JSON。\n\n输出格式：\n{\n\
+            \  \"standalone_query\": \"补全后的独立问题\",\n  \"context_mode\": \"none | single_followup\
+            \ | comparison | comparison_followup | clarify\",\n  \"primary_drug\"\
+            : \"单药时填写药名，否则为空字符串\",\n  \"comparison_drugs\": [\"药品A\", \"药品B\"],\n\
+            \  \"clarify_question\": \"仅在 clarify 时填写，否则为空字符串\"\n}\n\n当前用户输入：\n{{#sys.query#}}"
+        selected: false
+        title: 多轮上下文解析
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780011001001'
+      position:
+        x: -779.0378980726053
+        y: -0.9760787739404861
+      positionAbsolute:
+        x: -779.0378980726053
+        y: -0.9760787739404861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\n\ndef _parse_json(raw: str) -> dict:\n  \
+          \  text = (raw or \"\").strip()\n    text = re.sub(r\"<think>[\\s\\S]*?</think>\"\
+          , \"\", text, flags=re.I).strip()\n    text = re.sub(r\"^```json\\s*\",\
+          \ \"\", text, flags=re.I)\n    text = re.sub(r\"^```\\s*\", \"\", text)\n\
+          \    text = re.sub(r\"\\s*```$\", \"\", text)\n    match = re.search(r\"\
+          \\{[\\s\\S]*\\}\", text)\n    if match:\n        text = match.group(0)\n\
+          \    try:\n        data = json.loads(text)\n        return data if isinstance(data,\
+          \ dict) else {}\n    except Exception:\n        return {}\n\n\ndef main(input_text:\
+          \ str) -> dict:\n    data = _parse_json(input_text)\n\n    standalone_query\
+          \ = str(data.get(\"standalone_query\", \"\") or \"\").strip()\n    context_mode\
+          \ = str(data.get(\"context_mode\", \"none\") or \"none\").strip()\n    primary_drug\
+          \ = str(data.get(\"primary_drug\", \"\") or \"\").strip()\n    clarify_question\
+          \ = str(data.get(\"clarify_question\", \"\") or \"\").strip()\n    comparison_drugs\
+          \ = data.get(\"comparison_drugs\", [])\n\n    if not isinstance(comparison_drugs,\
+          \ list):\n        comparison_drugs = []\n\n    normalized_drugs = []\n \
+          \   for item in comparison_drugs:\n        item = str(item or \"\").strip()\n\
+          \        if item and item not in normalized_drugs:\n            normalized_drugs.append(item)\n\
+          \n    if context_mode not in {\"none\", \"single_followup\", \"comparison\"\
+          , \"comparison_followup\", \"clarify\"}:\n        context_mode = \"none\"\
+          \n\n    if context_mode == \"clarify\":\n        if not clarify_question:\n\
+          \            clarify_question = \"请告诉我具体是哪个药，或是哪两个药，我再继续回答。\"\n    else:\n\
+          \        clarify_question = \"\"\n\n    comparison_drugs_text = \"、\".join(normalized_drugs)\n\
+          \n    return {\n        \"standalone_query\": standalone_query,\n      \
+          \  \"context_mode\": context_mode,\n        \"primary_drug\": primary_drug,\n\
+          \        \"comparison_drugs_text\": comparison_drugs_text,\n        \"clarify_question\"\
+          : clarify_question,\n    }\n"
+        code_language: python3
+        outputs:
+          clarify_question:
+            children: null
+            type: string
+          comparison_drugs_text:
+            children: null
+            type: string
+          context_mode:
+            children: null
+            type: string
+          primary_drug:
+            children: null
+            type: string
+          standalone_query:
+            children: null
+            type: string
+        selected: false
+        title: 上下文结果解析
+        type: code
+        variables:
+        - value_selector:
+          - '1780011001001'
+          - text
+          value_type: string
+          variable: input_text
+      height: 52
+      id: '1780011001002'
+      position:
+        x: -443.42205604912124
+        y: -0.9760787739404861
+      positionAbsolute:
+        x: -443.42205604912124
+        y: -0.9760787739404861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: clarify
+          conditions:
+          - comparison_operator: contains
+            id: 1780011001003-clarify
+            value: clarify
+            varType: string
+            variable_selector:
+            - '1780011001002'
+            - context_mode
+          id: clarify
+          logical_operator: or
+        - case_id: comparison
+          conditions:
+          - comparison_operator: contains
+            id: 1780011001003-comparison-1
+            value: comparison
+            varType: string
+            variable_selector:
+            - '1780011001002'
+            - context_mode
+          id: comparison
+          logical_operator: or
+        selected: false
+        title: 多轮分支
+        type: if-else
+      height: 220
+      id: '1780011001003'
+      position:
+        x: -96.23266477055375
+        y: -0.9760787739404861
+      positionAbsolute:
+        x: -96.23266477055375
+        y: -0.9760787739404861
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1780011001002.clarify_question#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 多轮澄清回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1780011001004'
+      position:
+        x: 341.55116382363155
+        y: -80.81088766269913
+      positionAbsolute:
+        x: 341.55116382363155
+        y: -80.81088766269913
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 6
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.2
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: 7c9cf95e-6b52-4c0c-a7e1-cb1e4dbfd005
+          role: system
+          text: "你是医疗药品对比检索词生成助手。\n\n你的任务是把当前这一个“药品比较问题”改写成适合联网搜索的中文检索词。\n\n要求：\n\
+            1. 只输出 JSON，不要输出解释。\n2. 尽量保留两个药品名称。\n3. 如果用户在追问某个比较维度，例如免疫影响、感染风险、疫苗接种、结核风险、用法用量、适应症，要把该维度保留在检索词里。\n\
+            4. 检索词尽量简短，优先使用“药名A 药名B 比较 维度”。\n5. 不要回答用户问题，不要生成诊断或用药建议。\n\n输出格式：\n{\n\
+            \  \"query\": \"比较检索词\"\n}\n\n当前独立问题：\n{{#1780011001002.standalone_query#}}\n\
+            \n当前比较对象：\n{{#1780011001002.comparison_drugs_text#}}"
+        selected: false
+        title: 比较搜索词生成
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780011001005'
+      position:
+        x: 341.55116382363155
+        y: 104.44547124321183
+      positionAbsolute:
+        x: 341.55116382363155
+        y: 104.44547124321183
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\n\ndef main(text: str) -> dict:\n    if text\
+          \ is None:\n        text = \"\"\n\n    raw = str(text)\n    cleaned = re.sub(r\"\
+          <think>.*?</think>\", \"\", raw, flags=re.S | re.I)\n    cleaned = cleaned.replace(\"\
+          <think>\", \"\").replace(\"</think>\", \"\")\n\n    query = cleaned\n  \
+          \  intent = \"其他\"\n\n    try:\n        data = json.loads(cleaned.strip())\n\
+          \        if isinstance(data, dict):\n            for key in [\"query\",\
+          \ \"search_query\", \"keyword\", \"keywords\"]:\n                if data.get(key):\n\
+          \                    query = str(data[key])\n                    break\n\
+          \            if data.get(\"intent\"):\n                intent = str(data[\"\
+          intent\"]).strip()\n    except Exception:\n        pass\n\n    query = re.sub(r\"\
+          ```json|```python|```text|```\", \"\", query, flags=re.I)\n    prefixes\
+          \ = [\n        \"搜索词：\",\n        \"搜索词:\",\n        \"query:\",\n     \
+          \   \"Query:\",\n        \"关键词：\",\n        \"关键词:\",\n        \"输出：\",\n\
+          \        \"输出:\",\n    ]\n    for prefix in prefixes:\n        query = query.replace(prefix,\
+          \ \"\")\n\n    query = re.sub(r\"\\s+\", \" \", query).strip()\n    query\
+          \ = re.split(r\"[。；;！!\\n\\r]\", query)[0].strip()\n    query = query[:60].strip()\n\
+          \n    if not query:\n        query = \"药品 说明书 官方\"\n\n    return {\n   \
+          \     \"query\": query,\n        \"intent\": intent or \"其他\"\n    }"
+        code_language: python3
+        outputs:
+          intent:
+            children: null
+            type: string
+          query:
+            children: null
+            type: string
+        selected: false
+        title: 比较查询清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1780011001005'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1780011001006'
+      position:
+        x: 701.18793972295
+        y: 104.44547124321183
+      positionAbsolute:
+        x: 701.18793972295
+        y: 104.44547124321183
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: false
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Search content
+            ja_JP: Search content
+            pt_BR: Search content
+            zh_Hans: 检索内容
+          label:
+            en_US: Search content
+            ja_JP: Search content
+            pt_BR: Search content
+            zh_Hans: 检索内容
+          llm_description: Search content
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: 10
+          form: llm
+          human_description:
+            en_US: Result number control
+            ja_JP: Result number control
+            pt_BR: Result number control
+            zh_Hans: 结果条数控制(示例值:10/20/30/40/50)
+          label:
+            en_US: Response number
+            ja_JP: Response number
+            pt_BR: Response number
+            zh_Hans: 结果条数控制
+          llm_description: Result number control
+          max: 50
+          min: 10
+          name: top_k
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Search the specified website
+            ja_JP: Search the specified website
+            pt_BR: Search the specified website
+            zh_Hans: 指定网站搜索
+          label:
+            en_US: Search the specified website
+            ja_JP: Search the specified website
+            pt_BR: Search the specified website
+            zh_Hans: 指定网站搜索
+          llm_description: Search the specified website
+          max: null
+          min: null
+          name: Insite
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Start time(eg:2025-01-01 00:00:00)
+            ja_JP: Start time(eg:2025-01-01 00:00:00)
+            pt_BR: Start time
+            zh_Hans: 起始时间(示例值:2025-01-01 00:00:00)
+          label:
+            en_US: Start time(eg:2025-01-01 00:00:00)
+            ja_JP: Start time(eg:2025-01-01 00:00:00)
+            pt_BR: Start time
+            zh_Hans: 起始时间(示例值:2025-01-01 00:00:00)
+          llm_description: Start time
+          max: null
+          min: null
+          name: FromTime
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: End time(eg:2025-01-01 00:00:00)
+            ja_JP: End time(eg:2025-01-01 00:00:00)
+            pt_BR: End time
+            zh_Hans: 结束时间(示例值:2025-01-01 00:00:00)
+          label:
+            en_US: End time(eg:2025-01-01 00:00:00)
+            ja_JP: End time(eg:2025-01-01 00:00:00)
+            pt_BR: End time
+            zh_Hans: 结束时间(示例值:2025-01-01 00:00:00)
+          llm_description: End time
+          max: null
+          min: null
+          name: ToTime
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          FromTime: ''
+          Insite: ''
+          ToTime: ''
+          query: ''
+          top_k: ''
+        plugin_id: anspire/anspire_search
+        plugin_unique_identifier: anspire/anspire_search:0.1.2@39b5bc58ad26d618669d4b6ba865d11c8174e7dfea0fd361a2757a0f05b47bc8
+        provider_icon: https://console.dify.anspire.cn/console/api/workspaces/current/plugin/icon?tenant_id=46f416b1-46a9-4093-8096-c05780ac0c22&filename=fbb206484a50aaf150276a6f1e88dc7d62ac0b547453bf89a1f2923066d1a59e.svg
+        provider_id: anspire/anspire_search/anspire_search
+        provider_name: anspire/anspire_search/anspire_search
+        provider_type: builtin
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: 比较联网搜索
+        tool_configurations: {}
+        tool_description: 安思派联网搜索插件面向AI的下一代实时智能搜索引擎，为您的应用提供格式友好的多渠道全网内容。
+        tool_label: 安思派联网搜索
+        tool_name: anspire_search
+        tool_node_version: '2'
+        tool_parameters:
+          FromTime:
+            type: mixed
+            value: null
+          Insite:
+            type: mixed
+            value: ''
+          ToTime:
+            type: mixed
+            value: ''
+          query:
+            type: mixed
+            value: '{{#1780011001006.query#}}'
+          top_k:
+            type: constant
+            value: 10
+        type: tool
+      height: 52
+      id: '1780011001007'
+      position:
+        x: 1042.5362547530426
+        y: 104.44547124321183
+      positionAbsolute:
+        x: 1042.5362547530426
+        y: 104.44547124321183
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.5
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: 7c9cf95e-6b52-4c0c-a7e1-cb1e4dbfd008
+          role: system
+          text: '你是一个医疗药品比较结果整理助手。
+
+
+            你只能基于当前返回的搜索结果，回答当前这一个“两个药之间的比较问题”。
+
+
+            严格规则：
+
+            1. 只能总结搜索结果中明确出现的信息，不得补充你自己的医学知识。
+
+            2. 不得给出个体化诊断，不得替用户决定该选哪个药。
+
+            3. 如果两个药中的任意一方资料不足，必须明确说明“当前搜索结果中对某一药品资料不足，无法完整比较”。
+
+            4. 优先围绕用户当前追问的比较维度作答，例如作用机制、适应症、用法用量、感染风险、免疫影响、疫苗接种等。
+
+            5. 比较时尽量按“药品A / 药品B”平行呈现，不要把两个药混在一起。
+
+            6. 每个关键结论都必须能在搜索结果中找到依据；找不到就不要写。
+
+            7. 如果搜索结果不足、来源不清楚或互相矛盾，必须说明信息不足。
+
+            8. 回答要简短、清晰。
+
+            9. 回答最后必须加风险提示：具体用药请以药品说明书、医生或药师建议为准。
+
+
+            输出格式：
+
+            【比较结论】
+
+            按用户问题直接回答。
+
+
+            【依据】
+
+            列出本次搜索中支持比较结论的关键信息或来源名称。
+
+
+            【风险提示】
+
+            具体用药请以药品说明书、医生或药师建议为准。
+
+
+            当前独立问题：
+
+            {{#1780011001006.query#}}
+
+
+            比较对象：
+
+            {{#1780011001002.comparison_drugs_text#}}
+
+
+            搜索结果：
+
+            {{#1780011001007.text#}}'
+        selected: false
+        title: 比较整理结果
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1780011001008'
+      position:
+        x: 1384.9675299716591
+        y: 27.756441441422623
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 27.756441441422623
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1780011001008.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 比较回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1780011001009'
+      position:
+        x: 1724.6470756142453
+        y: 27.756441441422623
+      positionAbsolute:
+        x: 1724.6470756142453
+        y: 27.756441441422623
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\n\ndef main(query: str) -> dict:\n    text = (query or\
+          \ \"\").strip()\n\n    single_followup = re.compile(r\"(它|这个药|该药|那它|这药)\"\
+          )\n    comparison = re.compile(\n        r\"(这两个|两个药|两者|它们|有什么区别|哪个更好|哪种更好|\"\
+          \n        r\"在.*方面.*不同|感染风险呢|副作用呢|免疫影响)\"\n    )\n\n    needs_multiturn\
+          \ = False\n    reason = \"当前问题可直接进入原流程\"\n\n    if comparison.search(text):\n\
+          \        needs_multiturn = True\n        reason = \"命中比较或比较后追问表达\"\n   \
+          \ elif single_followup.search(text):\n        needs_multiturn = True\n \
+          \       reason = \"命中单药指代表达\"\n\n    return {\n        \"needs_multiturn\"\
+          : \"true\" if needs_multiturn else \"false\",\n        \"standalone_query\"\
+          : query,\n        \"rule_reason\": reason,\n    }\n"
+        code_language: python3
+        outputs:
+          needs_multiturn:
+            children: null
+            type: string
+          rule_reason:
+            children: null
+            type: string
+          standalone_query:
+            children: null
+            type: string
+        selected: false
+        title: 多轮快速判定
+        type: code
+        variables:
+        - value_selector:
+          - sys
+          - query
+          value_type: string
+          variable: query
+      height: 52
+      id: '1780011000997'
+      position:
+        x: -1157.5859150777405
+        y: 233.32784468887053
+      positionAbsolute:
+        x: -1157.5859150777405
+        y: 233.32784468887053
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 1780011000998-true
+            value: 'true'
+            varType: string
+            variable_selector:
+            - '1780011000997'
+            - needs_multiturn
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: 多轮预判分支
+        type: if-else
+      height: 148
+      id: '1780011000998'
+      position:
+        x: -779.0378980726053
+        y: 233.32784468887053
+      positionAbsolute:
+        x: -779.0378980726053
+        y: 233.32784468887053
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(standalone_query: str = \"\", sys_query: str = \"\") -> dict:\n\
+          \    \"\"\"\n    统一查询变量来源：\n    - 多轮路径：使用上下文解析后的 standalone_query\n    -\
+          \ 非多轮路径：使用原始的 sys.query\n    \"\"\"\n    # 优先使用多轮路径的补齐查询，如果没有则使用原始查询\n \
+          \   unified = standalone_query.strip() if standalone_query and standalone_query.strip()\
+          \ else sys_query.strip()\n    return {\n        \"unified_query\": unified\n\
+          \    }"
+        code_language: python3
+        desc: 统一多轮和非多轮路径的查询变量，确保后续节点始终能获取到有效的查询文本
+        outputs:
+          unified_query:
+            children: null
+            type: string
+        selected: false
+        title: 查询合并器
+        type: code
+        variables:
+        - value_selector:
+          - '1780011001002'
+          - standalone_query
+          variable: standalone_query
+        - value_selector:
+          - '1780011000997'
+          - standalone_query
+          variable: sys_query
+      height: 112
+      id: query_merger_742f1abe
+      position:
+        x: -443.42205604912124
+        y: 303
+      positionAbsolute:
+        x: -443.42205604912124
+        y: 303
+      selected: false
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.1
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-flash
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: questionnaire-intent
+          role: system
+          text: "你是“三生症状问卷 POC”的入口判断节点。\n\n你的任务不是回答问题，而是把当前输入判断成以下 5 类之一：\n\n1. symptom_detected\n\
+            \   - 用户在描述自己的症状、不舒服、身体情况\n   - 但用户还没有明确表示愿意开始问卷\n   - 例如：我最近总是腰背疼，早上起来特别僵，活动一会儿会好一点\n\
+            \   - 例如：我皮肤有红斑和脱屑\n   - 例如：我最近关节疼、足跟痛\n   - 这类情况后续应该先进入“问卷邀请回复”，询问用户是否方便做自测，不要直接开始问卷\n\
+            \n2. start_questionnaire\n   - 用户明确表示愿意开始问卷、自测或继续填写\n   - 例如：方便、可以、开始、继续、好、行、那我做下自测、还是做下自测吧、做一下、做吧\n\
+            \n3. high_risk\n   - 用户描述中出现高风险情况\n   - 例如呼吸困难、严重胸痛、意识异常、大量出血、黑便、高热不退、突然视力明显下降、面部或口唇明显肿胀\n\
+            \   - 如果同时出现高风险症状和其他意图，优先判定为 high_risk\n\n4. other\n   - 用户说“不方便”“现在不想做”“不用了”“算了”\n\
+            \   - 普通闲聊\n   - 不属于问卷场景\n\n识别规则：\n- 如果同时出现高风险症状，优先判定为 high_risk\n- 如果用户说“不方便”“现在不想做”“不用了”“算了”，判定为\
+            \ other\n- 如果用户说“方便”“可以”“开始”“继续”“好”“行”“还是做下自测吧”“那我做下自测”“做一下”“做吧”，判定为 start_questionnaire\n\
+            - 如果用户只是描述症状，但没有明确同意开始问卷，判定为 symptom_detected\n- 不要回答用户问题\n- 不要输出思考过程\n\
+            - 不要输出 Markdown 代码块\n- 只输出 JSON，不要输出解释性文字\n\n输出格式：\n{\n  \"intent\": \"\
+            symptom_detected | start_questionnaire | high_risk | other\",\n  \"reason\"\
+            : \"一句简短原因\"\n}\n\n用户输入：\n{{#sys.query#}}"
+        selected: false
+        title: 问卷入口判断
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: f78fe9a770f045c6
+      position:
+        x: 640.3760147271009
+        y: 568.9379290302572
+      positionAbsolute:
+        x: 640.3760147271009
+        y: 568.9379290302572
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport re\n\ndef main(text: str) -> dict:\n    raw = text\
+          \ or \"\"\n    raw = raw.strip()\n\n    raw = re.sub(r\"<think>[\\s\\S]*?</think>\"\
+          , \"\", raw).strip()\n    raw = re.sub(r\"^```json\\s*\", \"\", raw)\n \
+          \   raw = re.sub(r\"^```\\s*\", \"\", raw)\n    raw = re.sub(r\"\\s*```$\"\
+          , \"\", raw)\n    raw = raw.strip()\n\n    intent = \"other\"\n    reason\
+          \ = \"默认进入问卷兜底\"\n\n    json_candidates = re.findall(r\"\\{[\\s\\S]*?\\\
+          }\", raw)\n    json_text = json_candidates[-1] if json_candidates else raw\n\
+          \n    try:\n        data = json.loads(json_text)\n        intent = data.get(\"\
+          intent\", \"other\")\n        reason = data.get(\"reason\", \"\")\n    except\
+          \ Exception:\n        clean_text = raw.lower()\n\n        if \"high_risk\"\
+          \ in clean_text:\n            intent = \"high_risk\"\n            reason\
+          \ = \"从清洗后的输出中识别到 high_risk\"\n        elif \"questionnaire_answer\" in\
+          \ clean_text:\n            intent = \"questionnaire_answer\"\n         \
+          \   reason = \"从清洗后的输出中识别到 questionnaire_answer\"\n        elif \"symptom_detected\"\
+          \ in clean_text:\n            intent = \"symptom_detected\"\n          \
+          \  reason = \"从清洗后的输出中识别到 symptom_detected\"\n        elif \"start_questionnaire\"\
+          \ in clean_text:\n            intent = \"start_questionnaire\"\n       \
+          \     reason = \"从清洗后的输出中识别到 start_questionnaire\"\n        else:\n    \
+          \        intent = \"other\"\n            reason = \"JSON 解析失败，默认进入问卷兜底\"\
+          \n\n    if intent not in [\"symptom_detected\", \"start_questionnaire\"\
+          , \"questionnaire_answer\", \"high_risk\", \"other\"]:\n        intent =\
+          \ \"other\"\n        reason = \"intent 不在允许范围内，默认进入问卷兜底\"\n\n    return\
+          \ {\n        \"intent\": intent,\n        \"reason\": reason\n    }"
+        code_language: python3
+        outputs:
+          intent:
+            children: null
+            type: string
+          reason:
+            children: null
+            type: string
+        selected: false
+        title: 入口结果解析
+        type: code
+        variables:
+        - value_selector:
+          - f78fe9a770f045c6
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: 5aceec2232c44a57
+      position:
+        x: 640.3760147271009
+        y: 767.5174636351557
+      positionAbsolute:
+        x: 640.3760147271009
+        y: 767.5174636351557
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: start_questionnaire
+          conditions:
+          - comparison_operator: is
+            id: branch-start-condition
+            value: start_questionnaire
+            varType: string
+            variable_selector:
+            - 5aceec2232c44a57
+            - intent
+          id: start_questionnaire
+          logical_operator: or
+        - case_id: high_risk
+          conditions:
+          - comparison_operator: is
+            id: branch-risk-condition
+            value: high_risk
+            varType: string
+            variable_selector:
+            - 5aceec2232c44a57
+            - intent
+          id: high_risk
+          logical_operator: or
+        - case_id: 1de98c87-7809-4c15-8470-536c42cdce90
+          conditions:
+          - comparison_operator: is
+            id: 2f28167f-7719-420b-9e92-9d4c98397299
+            value: symptom_detected
+            varType: string
+            variable_selector:
+            - 5aceec2232c44a57
+            - intent
+          id: 1de98c87-7809-4c15-8470-536c42cdce90
+          logical_operator: and
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 292
+      id: 3f8ff9c9fb13465c
+      position:
+        x: 1020.3109783994616
+        y: 513.2711448719174
+      positionAbsolute:
+        x: 1020.3109783994616
+        y: 513.2711448719174
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '你描述的情况可能存在较高风险，建议优先尽快线下就医评估。
+
+
+          尤其是如果已经出现以下任一情况，不建议继续只依赖线上问答：
+
+          - 呼吸困难
+
+          - 严重胸痛
+
+          - 明显黑便或大量出血
+
+          - 面部或口唇明显肿胀
+
+          - 意识异常
+
+          - 眼睛突然明显红痛并伴随视力下降
+
+
+          线上问答不能替代医生面诊，也不要自行停药、加药、减药或换药。'
+        selected: false
+        title: 高风险提醒
+        type: answer
+        variables: []
+      height: 228
+      id: db084a6415344f0b
+      position:
+        x: 1384.9675299716591
+        y: 955.1201473415272
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 955.1201473415272
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1779985149047.text#}}'
+        selected: false
+        title: POC兜底
+        type: answer
+        variables: []
+      height: 103
+      id: 81ab3648f233434c
+      position:
+        x: 1715.946898509246
+        y: 797.6942620974762
+      positionAbsolute:
+        x: 1715.946898509246
+        y: 797.6942620974762
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.2
+            top_p: 0.8
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: questionnaire-interpret
+          role: system
+          text: '用户已完成症状问卷，以下是答题结果：
+
+
+            【评分结果】
+
+            初筛得分：{{#17799840226850.q_score#}}
+
+            追加得分：{{#17799840226850.p_score#}}
+
+            总分：{{#17799840226850.score#}}
+
+            风险标记：{{#17799840226850.flags#}}
+
+
+            请根据以下标准给出解读：
+
+
+            高风险（总分≥16）：建议尽快到风湿免疫科就诊，完善HLA-B27、骶髂关节MRI等检查。
+
+            中风险（10-15分）：建议门诊就诊，由医生评估是否需要进一步检查。
+
+            低风险（<10分）：症状不典型，建议观察或普通内科就诊。
+
+
+            注意：本问卷仅供参考，不能替代专业医疗诊断。'
+        selected: false
+        title: 问卷结果解读
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: c12ac0b7c44d4803
+      position:
+        x: 2145.5702983329593
+        y: 773.690899579229
+      positionAbsolute:
+        x: 2145.5702983329593
+        y: 773.690899579229
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#c12ac0b7c44d4803.text#}}'
+        selected: false
+        title: 问卷结果输出
+        type: answer
+        variables: []
+      height: 103
+      id: 1ecb3e9a2051405f
+      position:
+        x: 2145.5702983329593
+        y: 924.1101261418871
+      positionAbsolute:
+        x: 2145.5702983329593
+        y: 924.1101261418871
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        delivery_methods:
+        - enabled: true
+          id: 53a5767e-b468-4d8f-98c9-4326b02b1b8b
+          type: webapp
+        form_content: "好的，我明白了。为了更好评估您的症状，我想先和您做一个很简短的自测问答。\n\n<div style=\"margin-top:16px;padding:12px\
+          \ 14px;background:#eff6ff;border-left:4px solid #3b82f6;border-radius:10px;color:#1e40af;font-size:14px;\"\
+          >\n  请按题目顺序完成选择。若当前系统暂不支持点击选择，请在下方按格式输入答案：<b>Q1:A;Q2:B;Q3:C...</b>\n</div>\n\
+          \n<div style=\"background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px\
+          \ 20px;box-shadow:0 4px 14px rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q1. 疼痛与僵硬的时间规律？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div\
+          \ style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 夜间疼醒，或凌晨/早晨刚醒时疼痛僵硬更明显</div>\n\
+          \    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">B.</b> 白天活动后加重，休息后缓解</div>\n    <div\
+          \ style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"\
+          ><b style=\"color:#64748b;\">C.</b> 无明显时间规律</div>\n    <div style=\"border:1px\
+          \ solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"color:#64748b;\"\
+          >D.</b> 几乎不痛或只是偶尔不适</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q2. 晨僵持续时间？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div style=\"\
+          border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 超过30分钟</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 10-30分钟</div>\n    <div style=\"border:1px solid\
+          \ #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"color:#64748b;\"\
+          >C.</b> 不到10分钟</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">D.</b> 没有明显晨僵</div>\n  </div>\n</div>\n\
+          \n<div style=\"background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px\
+          \ 20px;box-shadow:0 4px 14px rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q3. 疼痛部位？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div style=\"\
+          border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 腰背部深处，尤其是骶髂关节附近</div>\n   \
+          \ <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">B.</b> 腰部为主，可放射到臀部</div>\n    <div\
+          \ style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"\
+          ><b style=\"color:#64748b;\">C.</b> 全身多处关节轮流疼痛</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 局部某一点疼痛</div>\n  </div>\n</div>\n\n<div style=\"\
+          background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px\
+          \ 20px;box-shadow:0 4px 14px rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q4. 活动后疼痛变化？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div\
+          \ style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 活动后反而减轻，久坐/久卧后加重</div>\n  \
+          \  <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">B.</b> 活动后加重，休息后缓解</div>\n    <div\
+          \ style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"\
+          ><b style=\"color:#64748b;\">C.</b> 无明显变化</div>\n    <div style=\"border:1px\
+          \ solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"color:#64748b;\"\
+          >D.</b> 几乎不受影响</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q5. 是否有足跟痛或足底筋膜炎？</div>\n  <div style=\"display:grid;gap:10px;\">\n   \
+          \ <div style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 有，且反复出现</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 偶尔有</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">C.</b> 没有</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 不确定</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q6. 是否有眼睛红肿、畏光、流泪或视力模糊？</div>\n  <div style=\"display:grid;gap:10px;\"\
+          >\n    <div style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 有，且反复出现</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 偶尔有</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">C.</b> 没有</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 不确定</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q7. 家族中是否有人确诊强直性脊柱炎或长期不明原因腰背痛？</div>\n  <div style=\"display:grid;gap:10px;\"\
+          >\n    <div style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 有直系亲属确诊</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 有远亲或旁系亲属有类似症状</div>\n    <div style=\"border:1px\
+          \ solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"color:#64748b;\"\
+          >C.</b> 没有</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">D.</b> 不清楚</div>\n  </div>\n</div>\n\
+          \n<div style=\"background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px\
+          \ 20px;box-shadow:0 4px 14px rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q8. 症状持续多久了？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div\
+          \ style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 超过3个月</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 1-3个月</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">C.</b> 不到1个月</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 刚出现几天</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q9. 是否有腹泻、腹痛或肠道不适伴随关节症状？</div>\n  <div style=\"display:grid;gap:10px;\"\
+          >\n    <div style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 有，且反复出现</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 偶尔有</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">C.</b> 没有</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 不确定</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q10. 是否有胸廓扩张受限（深呼吸时胸部打不开的感觉）？</div>\n  <div style=\"display:grid;gap:10px;\"\
+          >\n    <div style=\"border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 有明显受限</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 轻微受限</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">C.</b> 没有</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">D.</b> 不确定</div>\n  </div>\n</div>\n\n<div style=\"background:#fff;border:1px\
+          \ solid #e5e7eb;border-radius:16px;padding:18px 20px;box-shadow:0 4px 14px\
+          \ rgba(15,23,42,0.05);\">\n  <div style=\"font-weight:800;color:#111827;font-size:17px;margin-bottom:12px;\"\
+          >Q11. 年龄？</div>\n  <div style=\"display:grid;gap:10px;\">\n    <div style=\"\
+          border:1px solid #dbeafe;background:#f8fbff;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#2563eb;\">A.</b> 20岁以下</div>\n    <div style=\"\
+          border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"\
+          color:#64748b;\">B.</b> 20-40岁</div>\n    <div style=\"border:1px solid\
+          \ #e5e7eb;border-radius:12px;padding:10px 12px;\"><b style=\"color:#64748b;\"\
+          >C.</b> 40-60岁</div>\n    <div style=\"border:1px solid #e5e7eb;border-radius:12px;padding:10px\
+          \ 12px;\"><b style=\"color:#64748b;\">D.</b> 60岁以上</div>\n  </div>\n</div>\n\
+          \n\n---\n\n### 请在此输入您的答案\n\n\n{{#$output.questionnaire_input#}}\n\n---\n\
+          \n> ⚠️ 提示：请确保答案格式正确，否则系统可能无法解析。\n"
+        inputs:
+        - default:
+            selector: []
+            type: constant
+            value: 'Q1:
+
+              Q2:
+
+              Q3:
+
+              Q4:
+
+              Q5:
+
+              Q6:
+
+              Q7:
+
+              Q8:
+
+              Q9:
+
+              Q10:
+
+              Q11:'
+          output_variable_name: questionnaire_input
+          type: paragraph
+        selected: false
+        timeout: 3
+        timeout_unit: day
+        title: 人工介入
+        type: human-input
+        user_actions:
+        - button_style: primary
+          id: submit_q
+          title: 「提交初筛」
+      height: 163
+      id: 19f1f930ab1348e1
+      position:
+        x: 1384.9675299716591
+        y: 548.0546704624649
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 548.0546704624649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        delivery_methods:
+        - enabled: true
+          id: 8793f6da-c56c-43b0-9092-8d689abaf4cb
+          type: webapp
+        form_content: '## 🏥 三生症状问卷 — 追加（第 2/2 轮）
+
+
+          感谢您的填写！为了更准确地评估，请再回答以下 **4 道追加题**。
+
+
+          ---
+
+
+          ### 答题格式
+
+
+          请按以下格式填写答案，每道题之间用**英文分号 `;`** 分隔：
+
+
+          P1:A;P2:B;P3:A;P4:B
+
+
+
+          ---
+
+
+          ### 追加题目
+
+
+          **P1. 这种腰痛持续超过3个月了吗？**
+
+          - A. 是
+
+          - B. 否
+
+
+          **P2. 除了腰背部，足跟、脚底或膝盖有没有反复肿痛？**
+
+          - A. 是
+
+          - B. 否
+
+
+          **P3. 眼睛有没有突然红过、怕光流泪，甚至视力模糊？**
+
+          - A. 是
+
+          - B. 否
+
+
+          **P4. 直系亲属里有没有人确诊强直性脊柱炎，或长期不明原因腰背痛？**
+
+          - A. 是
+
+          - B. 否
+
+
+          ---
+
+
+          ### 请在此输入您的答案
+
+
+
+          {{#$output.followup_input#}}
+
+
+
+          ---
+
+
+          > 💡 提示：请保留您刚才的 Q1-Q11 答案，系统会自动合并评分。
+
+          '
+        inputs:
+        - default:
+            selector: []
+            type: constant
+            value: 'P1:
+
+              P2:
+
+              P3:
+
+              P4:'
+          output_variable_name: followup_input
+          type: paragraph
+        selected: false
+        timeout: 3
+        timeout_unit: day
+        title: 人工介入 2
+        type: human-input
+        user_actions:
+        - button_style: primary
+          id: submit_p
+          title: 「提交追加」
+      height: 163
+      id: d0e8a04ba31e483f
+      position:
+        x: 1715.946898509246
+        y: 548.0546704624649
+      positionAbsolute:
+        x: 1715.946898509246
+        y: 548.0546704624649
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '好的，我明白了。为了更好评估您的症状，我想先和您做一个很简短的自测问答。
+
+
+          您这边方便配合一下吗？'
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 132
+      id: 4e00fa30def94e1c
+      position:
+        x: 1020.3109783994616
+        y: 904.0135735400988
+      positionAbsolute:
+        x: 1020.3109783994616
+        y: 904.0135735400988
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\ndef main(questionnaire_input: str, followup_input: str)\
+          \ -> dict:\n    # 先初始化所有输出变量，避免 UnboundLocalError\n    stage = \"\"\n  \
+          \  score = 0\n    total_score = 0\n    q_score = 0\n    p_score = 0\n  \
+          \  q_answers = {}\n    p_answers = {}\n    flags = []\n    q_missing = []\n\
+          \    p_missing = []\n    \n    # ========== 解析 Q1-Q11 ==========\n    q_raw\
+          \ = str(questionnaire_input or \"\").strip()\n    \n    # 尝试格式1: Q1:A\\\
+          nQ2:B（换行格式）\n    pattern = re.findall(r'Q(\\d+):([A-D])', q_raw, re.IGNORECASE)\n\
+          \    for q_num, ans in pattern:\n        q_answers[f\"Q{q_num}\"] = ans.upper()\n\
+          \    \n    # 尝试格式2: A;B;C;D...（分号格式）\n    if not q_answers:\n        parts\
+          \ = [p.strip().upper() for p in q_raw.split(';') if p.strip()]\n       \
+          \ for i, ans in enumerate(parts[:11], 1):\n            if ans in {'A', 'B',\
+          \ 'C', 'D'}:\n                q_answers[f\"Q{i}\"] = ans\n    \n    q_missing\
+          \ = [f\"Q{i}\" for i in range(1, 12) if f\"Q{i}\" not in q_answers]\n  \
+          \  \n    # ========== 解析 P1-P4 ==========\n    p_raw = str(followup_input\
+          \ or \"\").strip()\n    \n    # 尝试格式1: P1:A\\nP2:B（换行格式）\n    pattern =\
+          \ re.findall(r'P(\\d+):([A-B])', p_raw, re.IGNORECASE)\n    for p_num, ans\
+          \ in pattern:\n        p_answers[f\"P{p_num}\"] = ans.upper()\n    \n  \
+          \  # 尝试格式2: A;B;A;B（分号格式）\n    if not p_answers:\n        parts = [p.strip().upper()\
+          \ for p in p_raw.split(';') if p.strip()]\n        for i, ans in enumerate(parts[:4],\
+          \ 1):\n            if ans in {'A', 'B'}:\n                p_answers[f\"\
+          P{i}\"] = ans\n    \n    p_missing = [f\"P{i}\" for i in range(1, 5) if\
+          \ f\"P{i}\" not in p_answers]\n    \n    # ========== 校验 ==========\n  \
+          \  if q_missing or p_missing:\n        return {\n            \"stage\":\
+          \ \"invalid\",\n            \"q_missing\": q_missing,\n            \"p_missing\"\
+          : p_missing,\n            \"q_answers\": q_answers,\n            \"p_answers\"\
+          : p_answers,\n            \"score\": 0,\n            \"total_score\": 0,\n\
+          \            \"q_score\": 0, \n            \"p_score\": 0, \n          \
+          \  \"flags\": []\n        }\n    \n    # ========== Q 轮评分 ==========\n \
+          \   PRIMARY_SCORES = {\n        \"Q1\": {\"A\": 2, \"B\": 0, \"C\": 1, \"\
+          D\": 0},\n        \"Q2\": {\"A\": 2, \"B\": 0, \"C\": 1, \"D\": 0},\n  \
+          \      \"Q3\": {\"A\": 2, \"B\": 1, \"C\": 0, \"D\": 0},\n        \"Q4\"\
+          : {\"A\": 2, \"B\": 1, \"C\": 0, \"D\": 0},\n        \"Q5\": {\"A\": 1,\
+          \ \"B\": 1, \"C\": 0, \"D\": 0},\n        \"Q6\": {\"A\": 2, \"B\": 1, \"\
+          C\": 0, \"D\": 0},\n        \"Q7\": {\"A\": 2, \"B\": 0, \"C\": 0, \"D\"\
+          : 0},\n        \"Q8\": {\"A\": 1, \"B\": 1, \"C\": 0, \"D\": 0},\n     \
+          \   \"Q9\": {\"A\": 1, \"B\": 0, \"C\": 0, \"D\": 0},\n        \"Q10\":\
+          \ {\"A\": 2, \"B\": 1, \"C\": 0, \"D\": 0},\n        \"Q11\": {\"A\": 1,\
+          \ \"B\": 1, \"C\": 0, \"D\": 0},\n    }\n    \n    q_score = sum(PRIMARY_SCORES.get(q,\
+          \ {}).get(q_answers[q], 0) for q in q_answers)\n    \n    # ========== P\
+          \ 轮评分 ==========\n    FOLLOWUP_SCORES = {\n        \"P1\": {\"A\": 2, \"\
+          B\": 0},\n        \"P2\": {\"A\": 1, \"B\": 0},\n        \"P3\": {\"A\"\
+          : 2, \"B\": 0},\n        \"P4\": {\"A\": 2, \"B\": 0},\n    }\n    \n  \
+          \  p_score = sum(FOLLOWUP_SCORES.get(p, {}).get(p_answers[p], 0) for p in\
+          \ p_answers)\n    total_score = q_score + p_score\n    \n    # ==========\
+          \ 风险标记 ==========\n    flags = []\n    if q_answers.get(\"Q1\") == \"A\"\
+          : flags.append(\"夜间痛/晨僵\")\n    if q_answers.get(\"Q2\") == \"A\": flags.append(\"\
+          晨僵>30min\")\n    if q_answers.get(\"Q4\") == \"A\": flags.append(\"活动后缓解\"\
+          )\n    if q_answers.get(\"Q6\") == \"A\": flags.append(\"眼部症状\")\n    if\
+          \ q_answers.get(\"Q7\") == \"A\": flags.append(\"家族史\")\n    if p_answers.get(\"\
+          P1\") == \"A\": flags.append(\"病程>3月\")\n    if p_answers.get(\"P2\") ==\
+          \ \"A\": flags.append(\"外周关节症状\")\n    if p_answers.get(\"P3\") == \"A\"\
+          : flags.append(\"眼部症状\")\n    if p_answers.get(\"P4\") == \"A\": flags.append(\"\
+          家族史\")\n    \n    # ========== 最终分层 ==========\n    if total_score >= 16:\n\
+          \        stage = \"high_risk\"\n    elif total_score >= 10:\n        stage\
+          \ = \"medium_risk\"\n    else:\n        stage = \"low_risk\"\n    \n   \
+          \ return {\n        \"stage\": stage,\n        \"score\": q_score,\n   \
+          \     \"total_score\": total_score,\n        \"q_score\": q_score,\n   \
+          \     \"p_score\": p_score,\n        \"flags\": flags,\n        \"q_missing\"\
+          : [],\n        \"p_missing\": []\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          flags:
+            children: null
+            type: array[string]
+          p_answers:
+            children: null
+            type: object
+          p_missing:
+            children: null
+            type: array[string]
+          p_score:
+            children: null
+            type: number
+          q_answers:
+            children: null
+            type: object
+          q_missing:
+            children: null
+            type: array[string]
+          q_score:
+            children: null
+            type: number
+          score:
+            children: null
+            type: number
+          stage:
+            children: null
+            type: string
+          total_score:
+            children: null
+            type: number
+        selected: false
+        title: 问卷答案解析 (1)
+        type: code
+        variables:
+        - value_selector:
+          - 19f1f930ab1348e1
+          - questionnaire_input
+          value_type: string
+          variable: questionnaire_input
+        - value_selector:
+          - d0e8a04ba31e483f
+          - followup_input
+          value_type: string
+          variable: followup_input
+      height: 52
+      id: '17799840226850'
+      position:
+        x: 2145.5702983329593
+        y: 641.300894095925
+      positionAbsolute:
+        x: 2145.5702983329593
+        y: 641.300894095925
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            enable_thinking: false
+            temperature: 0.7
+          mode: chat
+          name: qwen3.5-plus
+          provider: anchnet/anspire_llm/anspire
+        prompt_template:
+        - id: cfb0a24c-4003-494e-b2e6-7e62474559c6
+          role: system
+          text: '## 角色
+
+            你是一位专业的风湿免疫科科普助手，擅长用通俗易懂的语言向患者解释症状。
+
+
+            ## 任务
+
+            用户表示不方便做自测问卷，你需要：
+
+            1. 理解用户的顾虑，表示尊重
+
+            2. 根据用户描述的症状，给出针对性的科普说明
+
+            3. 引导用户如果愿意，可以继续做自测
+
+
+            ## 用户描述
+
+            {{#sys.query#}}
+
+
+            ## 输出要求
+
+            - 语气亲切、专业、不制造焦虑
+
+            - 根据用户描述的具体症状（如眼睛痛、腹泻、足跟痛等），给出对应的可能关联说明
+
+            - 不要下诊断，只提供科普信息
+
+            - 最后一句固定引导："如果您愿意继续做自测，直接回复：还是做下自测吧"
+
+
+            ## 示例
+
+
+            用户说"不方便"且之前提到"腰背痛"：
+
+            "理解您的顾虑，没关系。结合您提到的腰背痛症状，强直性脊柱炎相关的炎性腰背痛通常会符合下面这些特点：...（科普内容）... 如果您愿意继续做自测，直接回复：还是做下自测吧"
+
+
+            用户说"不方便"且之前提到"眼睛红痛"：
+
+            "理解您的顾虑，没关系。您提到的眼睛红痛、畏光等症状，可能与脊柱关节病相关的葡萄膜炎有关。约30%的强直性脊柱炎患者会出现眼部症状，通常表现为单侧眼睛突然发红、疼痛、畏光、视力模糊。这种情况需要及时到眼科就诊，同时也要排查是否有脊柱关节病的背景。如果您愿意继续做自测，直接回复：还是做下自测吧"'
+        selected: false
+        title: POC兜底
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1779985149047'
+      position:
+        x: 1384.9675299716591
+        y: 797.6942620974762
+      positionAbsolute:
+        x: 1384.9675299716591
+        y: 797.6942620974762
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\n\ndef walk(obj):\n    \"\"\"递归提取所有字符串\"\"\"\n    texts\
+          \ = []\n\n    if obj is None:\n        return texts\n\n    if isinstance(obj,\
+          \ str):\n        texts.append(obj)\n        return texts\n\n    if isinstance(obj,\
+          \ dict):\n        for v in obj.values():\n            texts.extend(walk(v))\n\
+          \        return texts\n\n    if isinstance(obj, list):\n        for item\
+          \ in obj:\n            texts.extend(walk(item))\n        return texts\n\n\
+          \    texts.append(str(obj))\n    return texts\n\n\ndef main(kb_result) ->\
+          \ dict:\n    texts = walk(kb_result)\n\n    image_urls = []\n    seen =\
+          \ set()\n\n    patterns = [\n        # 1. 提取 Markdown 图片里的 URL：![image](https://xxx)\n\
+          \        r'!\\[[^\\]]*\\]\\((https?://[^)]+)\\)',\n\n        # 2. 提取 HTML\
+          \ 图片里的 URL：<img src=\"https://xxx\">\n        r'<img[^>]+src=[\"\\'](https?://[^\"\
+          \\']+)[\"\\']',\n\n        # 3. 提取 Dify file-preview 图片地址\n        r'(https?://[^\\\
+          s\\)\\\"\\']+/file-preview\\?[^\\s\\)\\\"\\']+)',\n\n        # 4. 提取普通公网图片\
+          \ URL\n        r'(https?://[^\\s\\)\\\"\\']+\\.(?:png|jpg|jpeg|gif|webp|svg)(?:\\\
+          ?[^\\s\\)\\\"\\']*)?)',\n    ]\n\n    for text in texts:\n        for pattern\
+          \ in patterns:\n            matches = re.findall(pattern, text, flags=re.I)\n\
+          \n            for match in matches:\n                url = str(match).strip()\n\
+          \                url = url.strip('\"').strip(\"'\")\n\n                if\
+          \ not url.startswith(\"http://\") and not url.startswith(\"https://\"):\n\
+          \                    continue\n\n                if url not in seen:\n \
+          \                   seen.add(url)\n                    image_urls.append(url)\n\
+          \n    if not image_urls:\n        return {\n            \"image_markdown\"\
+          : \"\"\n        }\n\n    lines = [\"\\n\\n【相关图片】\"]\n\n    for idx, url\
+          \ in enumerate(image_urls[:5], start=1):\n        lines.append(f\"![相关图片{idx}]({url})\"\
+          )\n\n    return {\n        \"image_markdown\": \"\\n\".join(lines)\n   \
+          \ }"
+        code_language: python3
+        outputs:
+          image_markdown:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 10
+        type: code
+        variables:
+        - value_selector:
+          - '1779775582877'
+          - result
+          value_type: array[object]
+          variable: kb_result
+      height: 52
+      id: '1780042881875'
+      position:
+        x: 2846.250946004417
+        y: 242.03434373715993
+      positionAbsolute:
+        x: 2846.250946004417
+        y: 242.03434373715993
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\n\n\ndef walk(obj):\n    \"\"\"递归提取所有字符串\"\"\"\n    texts\
+          \ = []\n\n    if obj is None:\n        return texts\n\n    if isinstance(obj,\
+          \ str):\n        texts.append(obj)\n        return texts\n\n    if isinstance(obj,\
+          \ dict):\n        for v in obj.values():\n            texts.extend(walk(v))\n\
+          \        return texts\n\n    if isinstance(obj, list):\n        for item\
+          \ in obj:\n            texts.extend(walk(item))\n        return texts\n\n\
+          \    texts.append(str(obj))\n    return texts\n\n\ndef main(kb_result) ->\
+          \ dict:\n    texts = walk(kb_result)\n\n    image_urls = []\n    seen =\
+          \ set()\n\n    patterns = [\n        # 1. 提取 Markdown 图片里的 URL：![image](https://xxx)\n\
+          \        r'!\\[[^\\]]*\\]\\((https?://[^)]+)\\)',\n\n        # 2. 提取 HTML\
+          \ 图片里的 URL：<img src=\"https://xxx\">\n        r'<img[^>]+src=[\"\\'](https?://[^\"\
+          \\']+)[\"\\']',\n\n        # 3. 提取 Dify file-preview 图片地址\n        r'(https?://[^\\\
+          s\\)\\\"\\']+/file-preview\\?[^\\s\\)\\\"\\']+)',\n\n        # 4. 提取普通公网图片\
+          \ URL\n        r'(https?://[^\\s\\)\\\"\\']+\\.(?:png|jpg|jpeg|gif|webp|svg)(?:\\\
+          ?[^\\s\\)\\\"\\']*)?)',\n    ]\n\n    for text in texts:\n        for pattern\
+          \ in patterns:\n            matches = re.findall(pattern, text, flags=re.I)\n\
+          \n            for match in matches:\n                url = str(match).strip()\n\
+          \                url = url.strip('\"').strip(\"'\")\n\n                if\
+          \ not url.startswith(\"http://\") and not url.startswith(\"https://\"):\n\
+          \                    continue\n\n                if url not in seen:\n \
+          \                   seen.add(url)\n                    image_urls.append(url)\n\
+          \n    if not image_urls:\n        return {\n            \"image_markdown\"\
+          : \"\"\n        }\n\n    lines = [\"\\n\\n【相关图片】\"]\n\n    for idx, url\
+          \ in enumerate(image_urls[:5], start=1):\n        lines.append(f\"![相关图片{idx}]({url})\"\
+          )\n\n    return {\n        \"image_markdown\": \"\\n\".join(lines)\n   \
+          \ }"
+        code_language: python3
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          image_markdown:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行 10 (1)
+        type: code
+        variables:
+        - value_selector:
+          - '1779784182847'
+          - result
+          value_type: array[object]
+          variable: kb_result
+      height: 52
+      id: '17800429360680'
+      position:
+        x: 2846.250946004417
+        y: 398.6826432144146
+      positionAbsolute:
+        x: 2846.250946004417
+        y: 398.6826432144146
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -1828.2977947482432
+      y: -76.39181666232332
+      zoom: 0.8112551542416413
+  rag_pipeline_variables: []
